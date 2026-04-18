@@ -6,7 +6,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 public class ComprobantePdf implements ComprobanteEstrategia {
 
     @Override
-    public void enviar(String destino, String mensaje) {
+    public void enviar(String destino) {
         System.out.println("Generando PDF");
         System.out.println("Enviando PDF a " + destino);
     }

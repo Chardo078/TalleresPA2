@@ -6,7 +6,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 public class ComprobanteFisico implements ComprobanteEstrategia {
 
     @Override
-    public void enviar(String destino, String mensaje) {
+    public void enviar(String destino) {
         System.out.println("Generando comprobante físico");
         System.out.println("Enviando comprobante físico a " + destino);
     }
