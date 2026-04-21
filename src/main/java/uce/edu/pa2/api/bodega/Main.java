@@ -19,40 +19,67 @@ public class Main {
     @ApplicationScoped
     public static class App implements QuarkusApplication {
 
+        // @Inject
+        // private PedidoService1 pedidoService1;
+        // @Inject
+        // private PagoEfectivo pagoEfectivo;
+        // @Inject
+        // private PagoTarjeta pagoTarjeta;
+        @Inject
+        private AmbitoAplicacion ambitoAplicacion;
 
         @Inject
-        private PedidoService1 pedidoService1;
-        @Inject 
-        private PagoEfectivo pagoEfectivo;
-        @Inject
-        private PagoTarjeta pagoTarjeta;
-        
+        private ClaseIntermedia claseIntermedia;
 
+        @Inject
+        private AmbitoRequest ambitoRequest;
+
+        @Inject
+        private AmbitoInject ambitoInject;
+
+        @Inject
+        private AmbitoSingleton ambitoSingleton;
 
         @Override
 
-
         public int run(String... args) {
 
-           
+            // Pedido pedido = new Pedido("Deyvi Pilataxi", "Libro", 3,
+            // "ragonzaga@uce.edu.ec");
+            // this.pedidoService1.registrar(pedido, pagoEfectivo);
 
-            Pedido pedido = new Pedido("Deyvi Pilataxi", "Libro", 3, "ragonzaga@uce.edu.ec");
-            this.pedidoService1.registrar(pedido, pagoEfectivo);
+            // Pedido pedido2 = new Pedido("Deyvi Pilataxi", "Libro", 3, "");
 
-            Pedido pedido2 = new Pedido("Deyvi Pilataxi", "Libro", 3, "");
+            // this.pedidoService1.registrar(pedido2, pagoTarjeta);
 
-            this.pedidoService1.registrar(pedido2, pagoTarjeta);
+            this.ambitoAplicacion.incrementar();
+            this.ambitoAplicacion.incrementar();
+            int valor = this.ambitoAplicacion.incrementar();
+            System.out.println("Valor del contador: " + valor);
 
+            this.claseIntermedia.imprimirObjetoValor();
+
+            // System.out.println("ambito request: " + this.ambitoRequest.incrementar());
+            // System.out.println("ambito request: " + this.ambitoRequest.incrementar());
+            // System.out.println("ambito request: " + this.ambitoRequest.incrementar());
+            System.out.println("ambito inject: ");
+            System.out.println(this.ambitoInject.incrementar());
+            System.out.println(this.ambitoInject.incrementar());
+            System.out.println(this.ambitoInject.incrementar());
+
+            this.claseIntermedia.imprimirObjetoValorInject();
             
-
+            System.out.println("ambito singleton: ");
+            System.out.println(this.ambitoSingleton.incrementar());
+            System.out.println(this.ambitoSingleton.incrementar());
+            System.out.println(this.ambitoSingleton.incrementar());
+            
+            this.claseIntermedia.imprimirObjetoValorSingleton();
+            
+            
             return 0;
+
         }
     }
 }
 
-// pedido va a ser pagado con diferentes metodos de pago , tarjeta y cash
-// el comrpobante va a ser un pdf digital y el otro
-// comprobante fisicoy el otro va a ser un xml
-
-//si el cliente tiene un destino registrado se envia un comprobante de tipo pdf
-//si el cliete no tiene destino regist se envia comprobante de tipo fisico
