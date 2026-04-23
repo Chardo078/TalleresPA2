@@ -4,10 +4,10 @@ import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.enterprise.inject.se.SeContainer;
-import jakarta.enterprise.inject.se.SeContainerInitializer;
-import jakarta.enterprise.inject.spi.CDI;
 import jakarta.inject.Inject;
+import uce.edu.pa2.api.EstadisticasVentasGlobales;
+import uce.edu.pa2.api.ProcesadorVentaService;
+import uce.edu.pa2.api.Venta;
 
 @QuarkusMain
 public class Main {
@@ -19,67 +19,30 @@ public class Main {
     @ApplicationScoped
     public static class App implements QuarkusApplication {
 
-        // @Inject
-        // private PedidoService1 pedidoService1;
-        // @Inject
-        // private PagoEfectivo pagoEfectivo;
-        // @Inject
-        // private PagoTarjeta pagoTarjeta;
         @Inject
-        private AmbitoAplicacion ambitoAplicacion;
-
+        private ProcesadorVentaService procesadorVentaService;
         @Inject
-        private ClaseIntermedia claseIntermedia;
-
-        @Inject
-        private AmbitoRequest ambitoRequest;
-
-        @Inject
-        private AmbitoInject ambitoInject;
-
-        @Inject
-        private AmbitoSingleton ambitoSingleton;
+        private EstadisticasVentasGlobales estadisticasVentasGlobales;
 
         @Override
 
         public int run(String... args) {
+            Venta v1 = new Venta("Richard Gonzaga", 70);
 
-            // Pedido pedido = new Pedido("Deyvi Pilataxi", "Libro", 3,
-            // "ragonzaga@uce.edu.ec");
-            // this.pedidoService1.registrar(pedido, pagoEfectivo);
+            this.procesadorVentaService.procesar(v1);
 
-            // Pedido pedido2 = new Pedido("Deyvi Pilataxi", "Libro", 3, "");
+            Venta v2 = new Venta("Richard Gonzaga", 40);
 
-            // this.pedidoService1.registrar(pedido2, pagoTarjeta);
+            this.procesadorVentaService.procesar(v2);
 
-            this.ambitoAplicacion.incrementar();
-            this.ambitoAplicacion.incrementar();
-            int valor = this.ambitoAplicacion.incrementar();
-            System.out.println("Valor del contador: " + valor);
+            Venta v3 = new Venta("Richard Gonzaga", 20);
 
-            this.claseIntermedia.imprimirObjetoValor();
+            this.procesadorVentaService.procesar(v3);
 
-            // System.out.println("ambito request: " + this.ambitoRequest.incrementar());
-            // System.out.println("ambito request: " + this.ambitoRequest.incrementar());
-            // System.out.println("ambito request: " + this.ambitoRequest.incrementar());
-            System.out.println("ambito inject: ");
-            System.out.println(this.ambitoInject.incrementar());
-            System.out.println(this.ambitoInject.incrementar());
-            System.out.println(this.ambitoInject.incrementar());
+            this.estadisticasVentasGlobales.mostrarEstadisticasGlobales();
 
-            this.claseIntermedia.imprimirObjetoValorInject();
-            
-            System.out.println("ambito singleton: ");
-            System.out.println(this.ambitoSingleton.incrementar());
-            System.out.println(this.ambitoSingleton.incrementar());
-            System.out.println(this.ambitoSingleton.incrementar());
-            
-            this.claseIntermedia.imprimirObjetoValorSingleton();
-            
-            
             return 0;
 
         }
     }
 }
-
