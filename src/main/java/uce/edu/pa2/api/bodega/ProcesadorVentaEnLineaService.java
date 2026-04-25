@@ -1,14 +1,16 @@
-package uce.edu.pa2.api;
+package uce.edu.pa2.api.bodega;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
-@ApplicationScoped
-public class ProcesadorVentaService {
 
+@ApplicationScoped
+public class ProcesadorVentaEnLineaService {
+
+    
     @Inject
     private TrakingVenta trakingVenta;
-    @Inject 
+    @Inject //aqui como inyecto trackingVenta se crea un objeto
     private EstadisticasVentasGlobales estadisticasVentasGlobales;
 
 
@@ -16,7 +18,7 @@ public class ProcesadorVentaService {
         
         this.trakingVenta.iniciar();
         
-        System.out.println("Procesando pedido");
+        System.out.println("Procesando pedido en Linea");
        try {
         Thread.sleep(100);
        } catch (Exception e) {

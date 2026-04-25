@@ -5,9 +5,6 @@ import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
-import uce.edu.pa2.api.EstadisticasVentasGlobales;
-import uce.edu.pa2.api.ProcesadorVentaService;
-import uce.edu.pa2.api.Venta;
 
 @QuarkusMain
 public class Main {
@@ -24,6 +21,12 @@ public class Main {
         @Inject
         private EstadisticasVentasGlobales estadisticasVentasGlobales;
 
+        @Inject
+        private ProcesadorVentaService1 procesador1;
+
+        @Inject
+        private ProcesadorVentaEnLineaService procesadorVentaEnLineaService;
+
         @Override
 
         public int run(String... args) {
@@ -37,7 +40,16 @@ public class Main {
 
             Venta v3 = new Venta("Richard Gonzaga", 20);
 
-            this.procesadorVentaService.procesar(v3);
+            this.procesador1.procesar(v3);
+
+            Venta v4 = new Venta("Richard Gonzaga", 20);
+
+            this.procesador1.procesar(v4);
+
+
+            Venta v5 = new Venta("Richard Gonzaga", 50);
+
+            this.procesadorVentaEnLineaService.procesar(v5);
 
             this.estadisticasVentasGlobales.mostrarEstadisticasGlobales();
 
