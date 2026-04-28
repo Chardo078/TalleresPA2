@@ -17,39 +17,30 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private ProcesadorVentaService procesadorVentaService;
-        @Inject
-        private EstadisticasVentasGlobales estadisticasVentasGlobales;
+
+        private ProcesadorVentaServiceTiempo procesadorVentaServicetiempo;
+       @Inject
+       private EstadisticasVentasGlobales estadisticasVentasGlobales;
+
 
         @Inject
-        private ProcesadorVentaService1 procesador1;
+        private InventarioService is;
 
-        @Inject
-        private ProcesadorVentaEnLineaService procesadorVentaEnLineaService;
+        //@Inject
+        //private ProcesadorVentaEnLineaService procesadorVentaEnLineaService;
 
         @Override
 
         public int run(String... args) {
             Venta v1 = new Venta("Richard Gonzaga", 70);
 
-            this.procesadorVentaService.procesar(v1);
+            this.procesadorVentaServicetiempo.procesar(v1);
 
-            Venta v2 = new Venta("Richard Gonzaga", 40);
+            this.procesadorVentaServicetiempo.reprocesar(v1);
 
-            this.procesadorVentaService.procesar(v2);
+            this.is.registrarInventario(v1);
 
-            Venta v3 = new Venta("Richard Gonzaga", 20);
-
-            this.procesador1.procesar(v3);
-
-            Venta v4 = new Venta("Richard Gonzaga", 20);
-
-            this.procesador1.procesar(v4);
-
-
-            Venta v5 = new Venta("Richard Gonzaga", 50);
-
-            this.procesadorVentaEnLineaService.procesar(v5);
+         
 
             this.estadisticasVentasGlobales.mostrarEstadisticasGlobales();
 
