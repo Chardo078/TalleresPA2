@@ -36,7 +36,7 @@ public class Main {
 
             this.procesadorVentaServicetiempo.procesar(v1);
 
-            this.procesadorVentaServicetiempo.reprocesar(v1);
+            //this.procesadorVentaServicetiempo.reprocesar(v1);
 
             this.is.registrarInventario(v1);
 
