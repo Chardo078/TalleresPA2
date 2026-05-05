@@ -18,32 +18,18 @@ public class Main {
 
         @Inject
 
-        private ProcesadorVentaServiceTiempo procesadorVentaServicetiempo;
-       @Inject
-       private EstadisticasVentasGlobales estadisticasVentasGlobales;
+        private ProcesadorCompraService compraService;
+       
 
-
-        @Inject
-        private InventarioService is;
-
-        //@Inject
-        //private ProcesadorVentaEnLineaService procesadorVentaEnLineaService;
+        // @Inject
+        // private ProcesadorVentaEnLineaService procesadorVentaEnLineaService;
 
         @Override
 
         public int run(String... args) {
-            Venta v1 = new Venta("Richard Gonzaga", 70);
-
-            this.procesadorVentaServicetiempo.procesar(v1);
-
-            //this.procesadorVentaServicetiempo.reprocesar(v1);
-
-            this.is.registrarInventario(v1);
-
-         
-
-            this.estadisticasVentasGlobales.mostrarEstadisticasGlobales();
-
+            
+            Compra comp1 = new Compra("Richard", Double.valueOf(100), null);
+            this.compraService.procesar(comp1);
             return 0;
 
         }

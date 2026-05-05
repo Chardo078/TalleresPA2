@@ -1,0 +1,44 @@
+package uce.edu.pa2.api.bodega;
+
+public class Compra {
+
+    private String cliente;
+    private Double subTotal;
+    private Double total;
+
+    
+
+    public Compra() {
+    }
+
+    public Compra(String cliente, Double subTotal, Double total) {
+        this.cliente = cliente;
+        this.subTotal = subTotal;
+        this.total =total;
+    }
+
+    // SETT Y GETT
+    public String getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(String cliente) {
+        this.cliente = cliente;
+    }
+
+    public Double getSubTotal() {
+        return subTotal;
+    }
+
+    public void setSubTotal(Double subTotal) {
+        this.subTotal = subTotal;
+    }
+
+    public Double getTotal() {
+        return total;
+    }
+
+    public void setTotal(Double total) {
+        this.total = total;
+    }
+}
