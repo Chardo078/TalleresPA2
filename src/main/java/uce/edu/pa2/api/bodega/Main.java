@@ -19,7 +19,6 @@ public class Main {
         @Inject
 
         private ProcesadorCompraService compraService;
-       
 
         // @Inject
         // private ProcesadorVentaEnLineaService procesadorVentaEnLineaService;
@@ -27,11 +26,15 @@ public class Main {
         @Override
 
         public int run(String... args) {
-            
+
             Compra comp1 = new Compra("Richard", Double.valueOf(100), null);
             this.compraService.procesar(comp1);
-            return 0;
 
+            Compra comp2 = new Compra("Jose", Double.valueOf(1200), null);
+            this.compraService.procesar(comp2);
+
+
+            return 0;
         }
     }
 }
